@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { useAuthStore } from "@/stores/useAuthStore";
-import { clearTokens } from "@/api+/sap/auth/authService";
+// import { clearTokens } from "@/api+/sap/auth/authService";
 import { useRouter, usePathname } from "next/navigation";
 
 export function SessionWatcher() {
@@ -13,7 +13,7 @@ export function SessionWatcher() {
         if (isSessionExpired && pathname !== "/") {
             console.log("[SESSION] Expired. Clearing tokens and redirecting to login...");
             
-            clearTokens();
+            // clearTokens();
             
             resetSession();
             

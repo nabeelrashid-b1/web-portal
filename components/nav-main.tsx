@@ -208,11 +208,11 @@ export function NavMain({ items }: { items: NavItem[] }) {
   const filteredItems = useMemo(() => {
     if (!user?.allowedModules) return [];
 
-    if (user.allowedModules.some((m) => m.toLowerCase() === "all")) {
+    if (user.allowedModules.some((m:any) => m.toLowerCase() === "all")) {
       return items;
     }
 
-    const allowed = user.allowedModules.map((m) => m.toLowerCase());
+    const allowed = user.allowedModules.map((m:any) => m.toLowerCase());
 
     const filterRecursive = (menuItems: NavItem[]): NavItem[] => {
       return menuItems
