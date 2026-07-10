@@ -185,13 +185,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
         objectCode: 15,
         isReporting: true,
       },
-      // {
-      //   id: "f46c594d-61ca-487d-8e20-1f9b0372931d",
-      //   title: "A/R Invoice",
-      //   url: "/dashboard/sales/invoice",
-      //   objectCode: 13,
-      //   isReporting: true,
-      // },
+   
     ],
   },
 ];

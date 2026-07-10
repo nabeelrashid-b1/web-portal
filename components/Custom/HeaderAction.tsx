@@ -15,7 +15,7 @@ import {
 import { HeaderModalAction } from "../header-modal-action";
 import { KeyboardShortcutsContent } from "../keyboard-shortcuts-content";
 import { useAuth } from "@/context/authContext";
-import LayoutPreviewModal from "@/modals/LayoutPreviewModal";
+// import LayoutPreviewModal from "@/modals/LayoutPreviewModal";
 
 interface Props {
   DocEntry: number;
@@ -108,13 +108,13 @@ const HeaderActions: React.FC<Props> = ({
       </HeaderModalAction>
 
       {/* Layout Preview Modal */}
-      <LayoutPreviewModal
+      {/* <LayoutPreviewModal
         open={layoutModalOpen}
         onClose={() => setLayoutModalOpen(false)}
         objectCode={objectCode}
         docEntry={DocEntry}
         schemaName={activeSchema}
-      />
+      /> */}
     </>
   );
 };

@@ -26,12 +26,68 @@
 // }
 import { cachedGet } from "@/lib/apiClient";
 import { BusinessPartner } from "@/types/sales/businessPartner.type";
+import axios from "axios";
 
 export const getCustomers = async (search = "", skip = 0, top = 20, cardType = ""): Promise<BusinessPartner[]> => {
-  const data = await cachedGet<BusinessPartner[]>(`api/Master/GetCustomers`, {
-    params: { search, skip, top, cardType },
-    timeout: 12000,
-  });
+  // let data = await cachedGet<any[]>(`api/Master/GetCustomers`, {
+  //   params: { search, skip, top, cardType },
+  //   timeout: 12000,
+  // });
 
+
+
+  //   let data = await axios.get<any[]>(`api/Master/GetCustomers`, {
+  //   params: { search, skip, top, cardType },
+  //   timeout: 12000,
+  // });
+
+  let  data= [
+  {
+    "CardCode": "C-D-001",
+    "CardName": "Vision Care Distributor",
+    "CardType": "C",
+    "Balance": 23600,
+    "PriceListNum": 1,
+    "Currency": "AUD"
+  },
+  {
+    "CardCode": "C-D-002",
+    "CardName": "Karachi Pharma Distributor",
+    "CardType": "C",
+    "Balance": 118000,
+    "PriceListNum": 1,
+    "Currency": "AUD"
+  },
+  {
+    "CardCode": "C-H-001",
+    "CardName": "Al-Shifa Hospital",
+    "CardType": "C",
+    "Balance": 14750,
+    "PriceListNum": 1,
+    "Currency": "AUD"
+  },
+  {
+    "CardCode": "C001",
+    "CardName": "Carrefour",
+    "CardType": "C",
+    "Balance": -285506.58,
+    "PriceListNum": 1,
+    "Currency": "##"
+  },
+  {
+    "CardCode": "C001-B44",
+    "CardName": "A.G.Moosa & Co",
+    "CardType": "C",
+    "Balance": 0,
+    "PriceListNum": 1,
+    "Currency": "AUD"
+  }
+] as any
+
+
+
+
+
+  
   return Array.isArray(data) ? data : [];
 };

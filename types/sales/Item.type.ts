@@ -21,9 +21,9 @@ export type Item = {
   Category?: string; 
   MeasureUnit?: string;
   Prices?: {
-    PriceList: number;
-    PriceAmount: number; 
-    Currency: string;
+    PriceList?: number;
+    PriceAmount?: number; 
+    Currency?: string;
   }[];
 
   [key: string]: any;

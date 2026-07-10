@@ -99,9 +99,7 @@ export function DocumentItems() {
     loadDocumentEssentials("O");
   }, [loadDocumentEssentials]);
 
-  const handleOnSelectItems = (
-    items: Item[]
-  ) => {
+  const handleOnSelectItems = (items: Item[]) => {
     items.forEach((item) => {
       const price =
         getCustomerPrice(
@@ -533,9 +531,7 @@ export function DocumentItems() {
         onClose={() =>
           setDialogOpen(false)
         }
-        onSelectItems={
-          handleOnSelectItems
-        }
+        onSelectItems={handleOnSelectItems}
       />
 
       {/* {selectedLineForModal && (

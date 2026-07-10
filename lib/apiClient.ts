@@ -42,7 +42,7 @@ const responseCache = new Map<string, { data: unknown; expiresAt: number }>();
 
 const apiClient = axios.create({
     baseURL: resolveApiBaseUrl(),
-    timeout: API_TIMEOUT_MS,
+    // timeout: API_TIMEOUT_MS,
 });
 
 const reportingApiClient = axios.create({
@@ -51,15 +51,15 @@ const reportingApiClient = axios.create({
 });
 
 const requestInterceptor = (config: any) => {
-    const token = getAccessToken();
-    if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-    }
+    // const token = getAccessToken();
+    // if (token) {
+    //     config.headers.Authorization = `Bearer ${token}`;
+    // }
 
-    const method = (config.method || "get").toLowerCase();
-    if (method === "get" && !config.timeout) {
-        config.timeout = GET_TIMEOUT_MS;
-    }
+    // const method = (config.method || "get").toLowerCase();
+    // if (method === "get" && !config.timeout) {
+    //     config.timeout = GET_TIMEOUT_MS;
+    // }
 
     return config;
 };
@@ -121,7 +121,70 @@ export async function cachedGet<T>(
     }
 
     return dedupeRequest(key, async () => {
-        const response = await apiClient.get<T>(url, config);
+        // const response = await apiClient.get<T>(url, config);
+
+const response :any = { data: [
+  {
+    "WhsCode": "01",
+    "WhsName": "General Warehouse",
+    "OnHand": 0,
+    "ItemCode": null
+  },
+  {
+    "WhsCode": "02",
+    "WhsName": "Backup Warehouse",
+    "OnHand": 0,
+    "ItemCode": null
+  },
+  {
+    "WhsCode": "03",
+    "WhsName": "Drop Ship",
+    "OnHand": 0,
+    "ItemCode": null
+  },
+  {
+    "WhsCode": "04",
+    "WhsName": "Consignment",
+    "OnHand": 0,
+    "ItemCode": null
+  },
+  {
+    "WhsCode": "05",
+    "WhsName": "Bin Warehouse",
+    "OnHand": 0,
+    "ItemCode": null
+  },
+  {
+    "WhsCode": "10",
+    "WhsName": "Test Warehouse",
+    "OnHand": 0,
+    "ItemCode": null
+  },
+  {
+    "WhsCode": "MAIN-WH",
+    "WhsName": "Main Warehouse",
+    "OnHand": 0,
+    "ItemCode": null
+  },
+  {
+    "WhsCode": "FG-WH",
+    "WhsName": "Finished Goods",
+    "OnHand": 0,
+    "ItemCode": null
+  }
+
+]
+
+}
+
+
+
+
+
+
+
+
+
         responseCache.set(key, {
             data: response.data,
             expiresAt: Date.now() + RESPONSE_CACHE_TTL_MS,

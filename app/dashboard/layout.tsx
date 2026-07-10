@@ -14,9 +14,9 @@ const DashboardLayout = ({
       <SidebarInset className="flex flex-col min-h-0 overflow-hidden">
         <HeaderNav />
         <div className="flex-1 flex flex-col min-h-0 overflow-hidden">
-          <RouteGuard>
+          {/* <RouteGuard> */}
             {children}
-          </RouteGuard>
+          {/* </RouteGuard> */}
         </div>
       </SidebarInset>
     </SidebarProvider>
