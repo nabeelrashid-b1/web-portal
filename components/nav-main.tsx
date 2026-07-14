@@ -71,7 +71,7 @@ function RecursiveMenuItem({
   const hasChildren = !!item.items?.length;
   const [open, setOpen] = useState(() => hasActiveChild(item.items, currentPath));
   const isActive = currentPath === item.url;
-  
+
   const config = depth === 0 ? levelConfigs.level2 : levelConfigs.level3;
 
   useEffect(() => {
@@ -94,8 +94,8 @@ function RecursiveMenuItem({
         <Link href={item.url} className={buttonClasses}>
           <div className="size-4 flex items-center justify-center shrink-0 mt-0.5">
             <div className={cn(
-                "size-1.5 rounded-full transition-all", 
-                isActive ? "bg-slate-300 shadow-[0_0_6px_rgba(241,245,249,0.6)]" : "bg-slate-600 group-hover:bg-slate-400"
+              "size-1.5 rounded-full transition-all",
+              isActive ? "bg-slate-300 shadow-[0_0_6px_rgba(241,245,249,0.6)]" : "bg-slate-600 group-hover:bg-slate-400"
             )} />
           </div>
           <span className="text-[13px] whitespace-normal break-words leading-tight flex-1">
@@ -114,12 +114,12 @@ function RecursiveMenuItem({
             {item.icon ? (
               <item.icon size={16} className={cn("shrink-0", config.iconColor, isActive && config.activeText)} />
             ) : (
-                <div className="size-4 shrink-0" />
+              <div className="size-4 shrink-0" />
             )}
             <span className="text-[13px] text-left font-medium whitespace-normal break-words leading-tight flex-1">
               {item.title}
             </span>
-            
+
             <div className="relative ml-auto flex size-4 items-center justify-center shrink-0">
               <Plus
                 size={15}
@@ -163,32 +163,46 @@ export function NavMain({ items }: { items: NavItem[] }) {
   const [openParent, setOpenParent] = useState<string | null>(null);
 
   const data = [
-  {
-    id: "135e11d0-4f7a-4290-840c-102486b4bd78",
-    title: "Sales",
-    url: "/dashboard/sales",
-    isMain: true,
-    iconName: "BadgeDollarSign",
-    icon: BadgeDollarSign, // import { BadgeDollarSign } from "lucide-react"
-    items: [
-      // {
-      //   id: "b683b385-cdab-4677-90c0-94cdd22970d4",
-      //   title: "Sales Order",
-      //   url: "/dashboard/sales/order",
-      //   objectCode: 17,
-      //   isReporting: true,
-      // },
-      {
-        id: "267b80a3-f1d3-4cee-ba5a-fc58b341e018",
-        title: "Delivery",
-        url: "/dashboard/sales/delivery",
-        objectCode: 15,
-        isReporting: true,
-      },
-   
-    ],
-  },
-];
+    {
+      id: "135e11d0-4f7a-4290-840c-102486b4bd78",
+      title: "Sales",
+      url: "/dashboard/sales",
+      isMain: true,
+      iconName: "BadgeDollarSign",
+      icon: BadgeDollarSign, // import { BadgeDollarSign } from "lucide-react"
+      items: [
+        // {
+        //   id: "b683b385-cdab-4677-90c0-94cdd22970d4",
+        //   title: "Sales Order",
+        //   url: "/dashboard/sales/order",
+        //   objectCode: 17,
+        //   isReporting: true,
+        // },
+        {
+          id: "267b80a3-f1d3-4cee-ba5a-fc58b341e018",
+          title: "Delivery",
+          url: "/dashboard/sales/delivery",
+          objectCode: 15,
+          isReporting: true,
+        },
+        {
+          id: "d5b9c65c-5f9c-4d93-84c5-9a7f77c4b9f1",
+          title: "A/R Down Payment Request",
+          url: "/dashboard/sales/dp_request",
+          objectCode: 15,
+          isReporting: true,
+        },
+        {
+          id: "8d3c3d4d-7b7a-4b8f-8d2f-3e5a1d9c6f84",
+          title: "A/R Down Payment Invoice",
+          url: "/dashboard/sales/dp_invoice",
+          objectCode: 15,
+          isReporting: true,
+        },
+
+      ],
+    },
+  ];
 
 
 
@@ -202,11 +216,11 @@ export function NavMain({ items }: { items: NavItem[] }) {
   const filteredItems = useMemo(() => {
     if (!user?.allowedModules) return [];
 
-    if (user.allowedModules.some((m:any) => m.toLowerCase() === "all")) {
+    if (user.allowedModules.some((m: any) => m.toLowerCase() === "all")) {
       return items;
     }
 
-    const allowed = user.allowedModules.map((m:any) => m.toLowerCase());
+    const allowed = user.allowedModules.map((m: any) => m.toLowerCase());
 
     const filterRecursive = (menuItems: NavItem[]): NavItem[] => {
       return menuItems
@@ -232,7 +246,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
     return data
   }, [items, user?.allowedModules]);
 
-  console.log('llllll',filteredItems)
+  console.log('llllll', filteredItems)
   useEffect(() => {
     const activeParent = filteredItems.find((item) => hasActiveChild(item.items, currentPath));
     if (activeParent) {
@@ -251,7 +265,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
           const hasChildren = !!item.items?.length;
           const isOpen = openParent === item.title;
           const isDirectlyActive = currentPath === item.url;
-          
+
           const level1BaseClasses = "h-auto min-h-10 py-2.5 rounded-xl transition-all duration-200 group/btn flex group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0";
           const level1ActiveClasses = "bg-white text-black shadow-[0_8px_16px_-4px_rgba(255,255,255,0.15)]";
           const level1InactiveClasses = "text-slate-300 hover:bg-white/5 hover:text-white";
@@ -269,16 +283,16 @@ export function NavMain({ items }: { items: NavItem[] }) {
                     <CollapsibleTrigger asChild>
                       <SidebarMenuButton
                         className={cn(
-                            level1BaseClasses,
-                            "items-center",
-                            isOpen ? level1OpenClasses : level1InactiveClasses
+                          level1BaseClasses,
+                          "items-center",
+                          isOpen ? level1OpenClasses : level1InactiveClasses
                         )}
                       >
                         {item.icon && <item.icon size={19} className={cn("shrink-0", isOpen ? "text-white" : "text-slate-400")} />}
                         <span className="font-semibold ml-3 text-[14px] text-left whitespace-normal break-words flex-1 group-data-[collapsible=icon]:hidden">
                           {item.title}
                         </span>
-                        
+
                         <div className="relative ml-auto flex size-5 items-center justify-center shrink-0 group-data-[collapsible=icon]:hidden">
                           <Plus
                             size={16}
@@ -314,9 +328,9 @@ export function NavMain({ items }: { items: NavItem[] }) {
                   <SidebarMenuButton
                     asChild
                     className={cn(
-                        level1BaseClasses,
-                        "items-start",
-                        isDirectlyActive ? level1ActiveClasses : level1InactiveClasses
+                      level1BaseClasses,
+                      "items-start",
+                      isDirectlyActive ? level1ActiveClasses : level1InactiveClasses
                     )}
                   >
                     <Link href={item.url} className="flex items-start w-full gap-3">

@@ -95,6 +95,58 @@ export const deliveryConfig: DocumentConfig = {
 };
 
 
+// ye dono ak request aur ak invoice kay liya bana thai
+
+export const DownPaymentRequestConfig: DocumentConfig = {
+  type: DocumentType.DownPaymentRequest,
+  title: "Down Payment Request",
+  headerFields: {
+    showValidUntil: false
+  },
+  itemColumns: {
+    showWarehouse: true,
+    showDiscount: true,
+    showBackorder: true,
+  },
+  isRowDisabled: (line, headerStatus) => {
+    if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
+    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    return false;
+  },
+  isDisabledTable: (headerStatus) => {
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+  },
+  hideSubmitButton: (headerStatus) => {
+        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+  }
+};
+
+
+export const DownPaymentInvoiceConfig: DocumentConfig = {
+  type: DocumentType.DownPaymentInvoice,
+  title: "Down Payment Invoice",
+  headerFields: {
+    showValidUntil: false
+  },
+  itemColumns: {
+    showWarehouse: true,
+    showDiscount: true,
+    showBackorder: true,
+  },
+  isRowDisabled: (line, headerStatus) => {
+    if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
+    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    return false;
+  },
+  isDisabledTable: (headerStatus) => {
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+  },
+  hideSubmitButton: (headerStatus) => {
+        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+  }
+};
+
+
 export const returnConfig: DocumentConfig = {
   type: DocumentType.SalesReturn,
   title: "Return",
@@ -152,6 +204,10 @@ export const getDocumentConfig = (type: DocumentType): DocumentConfig => {
     case DocumentType.Delivery: return deliveryConfig;
     case DocumentType.SalesReturn: return returnConfig;
     case DocumentType.ARInvoice: return invoiceConfig;
+
+      case DocumentType.DownPaymentInvoice: return DownPaymentInvoiceConfig;
+
+        case DocumentType.DownPaymentRequest: return DownPaymentRequestConfig;
     default: return quotationConfig; 
   }
 };
