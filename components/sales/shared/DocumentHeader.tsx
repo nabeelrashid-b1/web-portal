@@ -227,6 +227,16 @@ export function DocumentHeader() {
         return 'Delivery Date';
       case DocumentType.SalesReturn:
         return 'Due Date';
+
+        // request for Down Payment Request and Down Payment Invoice start
+          case DocumentType.DownPaymentRequest:
+        return 'Due Date';
+
+          case DocumentType.DownPaymentInvoice
+          :
+        return 'Due Date';
+
+  // request for Down Payment Request and Down Payment Invoice start
       default:
         return 'Date';
     }

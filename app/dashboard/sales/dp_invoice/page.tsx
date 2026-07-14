@@ -45,7 +45,7 @@ export default function DeliveryPage() {
       lines,
       docEntry: DocEntry,
       lastLoadedDocType,
-      targetDocType: DocumentType.Delivery,
+      targetDocType: DocumentType.DownPaymentRequest,
       discountPercent,
       freight,
       additionalExpenses,
