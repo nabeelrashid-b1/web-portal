@@ -131,7 +131,7 @@ export function DocumentHeader() {
 
   useEffect(() => {
     if (!docListModalOpen) {
-      setDocumentsList([]); 
+      setDocumentsList([]);
     }
   }, [docListModalOpen]);
 
@@ -139,7 +139,7 @@ export function DocumentHeader() {
   const handleSelectBP = (bp: BusinessPartner) => {
     setCustomer(bp);
     setValue("listNum", bp.PriceListNum);
-    
+
     // Set currency from selected customer
     if (bp.Currency) {
       setCurrency(bp.Currency as any);
@@ -227,16 +227,12 @@ export function DocumentHeader() {
         return 'Delivery Date';
       case DocumentType.SalesReturn:
         return 'Due Date';
-
-        // request for Down Payment Request and Down Payment Invoice start
-          case DocumentType.DownPaymentRequest:
+      // request for Down Payment Request and Down Payment Invoice start
+      case DocumentType.DownPaymentRequest:
         return 'Due Date';
-
-          case DocumentType.DownPaymentInvoice
-          :
+      case DocumentType.DownPaymentInvoice:
         return 'Due Date';
-
-  // request for Down Payment Request and Down Payment Invoice start
+      // request for Down Payment Request and Down Payment Invoice start
       default:
         return 'Date';
     }
@@ -308,7 +304,7 @@ export function DocumentHeader() {
             size="icon"
             className="h-8 w-8 cursor-pointer"
             onClick={() => {
-              setDocumentsList([]); 
+              setDocumentsList([]);
               setDocListModalOpen(true);
               fetchDocumentsList(false);
             }}
