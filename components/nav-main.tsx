@@ -199,6 +199,20 @@ export function NavMain({ items }: { items: NavItem[] }) {
           objectCode: 15,
           isReporting: true,
         },
+        {
+          id: "d8c7b2a1-1111-4444-9999-123456789001",
+          title: "Return",
+          url: "/dashboard/sales/return",
+          objectCode: 15,
+          isReporting: true,
+        },
+        {
+          id: "d8c7b2a1-1111-4444-9999-123456789002",
+          title: "Return Request",
+          url: "/dashboard/sales/return_request",
+          objectCode: 15,
+          isReporting: true,
+        },
 
       ],
     },

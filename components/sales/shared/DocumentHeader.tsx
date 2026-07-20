@@ -232,6 +232,10 @@ export function DocumentHeader() {
         return 'Due Date';
       case DocumentType.DownPaymentInvoice:
         return 'Due Date';
+      case DocumentType.ReturnRequest:
+        return 'Return Date';
+      case DocumentType.Return:
+        return 'Return';
       // request for Down Payment Request and Down Payment Invoice start
       default:
         return 'Date';

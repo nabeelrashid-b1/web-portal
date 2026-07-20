@@ -45,7 +45,8 @@ export default function DeliveryPage() {
       lines,
       docEntry: DocEntry,
       lastLoadedDocType,
-      targetDocType: DocumentType.Delivery,
+      // targetDocType: DocumentType.Delivery, old
+       targetDocType: DocumentType.DownPaymentRequest,// new
       discountPercent,
       freight,
       additionalExpenses,
@@ -108,7 +109,7 @@ export default function DeliveryPage() {
       defaultValues={defaultValues}
       onSubmit={handleSubmit}
       docType={DocumentType.DownPaymentRequest}
-    >
+    >    
       <DocumentHeader />
       <DocumentItems />
       <UDFLayout docType={DocumentType.DownPaymentRequest} />

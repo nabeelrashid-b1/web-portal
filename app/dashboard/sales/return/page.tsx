@@ -10,14 +10,15 @@ import {
   quotationSchema,
 } from "@/lib/schemas/quotationSchema";
 import { useSalesDocument } from "@/stores/sales/useSalesDocument";
-import { postSalesReturn, patchSalesReturn } from "@/api+/sap/sales/salesService";
+import { postDelivery, patchDeliveryNote } from "@/api+/sap/sales/salesService";
 import { toast } from "sonner";
 import { getSapErrorMessage } from "@/lib/errorHelper";
+import { uploadAndPatchAttachments } from "@/api+/sap/attachments/attachmentService";
+import { UDFLayout } from "@/components/shared/UDFSheet";
 import { buildSalesDocumentPayload } from "@/lib/sap/helpers/salesPayloadHelper";
 import { DocumentType } from "@/types/master/DocumentType";
-import { uploadAndPatchAttachments } from "@/api+/sap/attachments/attachmentService";
 
-export default function ReturnPage() {
+export default function DeliveryPage() {
   const router = useRouter();
 
   const defaultValues: QuotationFormData = {
@@ -38,20 +39,28 @@ export default function ReturnPage() {
 
   const handleSubmit = async (data: QuotationFormData) => {
     const { lines, DocEntry, lastLoadedDocType, attachments, discountPercent, freight, additionalExpenses } = useSalesDocument.getState();
+    
+    const payload = buildSalesDocumentPayload({
+      data,
+      lines,
+      docEntry: DocEntry,
+      lastLoadedDocType,
+      targetDocType: DocumentType.ReturnRequest,
+      discountPercent,
+      freight,
+      additionalExpenses,
+    });
 
-    if (DocEntry && Number(DocEntry) > 0 && lastLoadedDocType === DocumentType.SalesReturn) {
-      const patchPayload = {
-        Comments: data.Comments,
-      };
 
+    if (DocEntry && Number(DocEntry) > 0 && lastLoadedDocType === DocumentType.Delivery) {
       try {
-        await patchSalesReturn(Number(DocEntry), patchPayload);
+        await patchDeliveryNote(Number(DocEntry), payload);
         if (attachments.length > 0) {
           const attachmentResult = await uploadAndPatchAttachments(
             attachments,
-            "SalesReturn",
+            "Delivery",
             Number(DocEntry),
-            patchSalesReturn
+            patchDeliveryNote
           );
 
           if (attachmentResult.uploadedCount > 0) {
@@ -59,47 +68,36 @@ export default function ReturnPage() {
           }
         }
         const docNum = useSalesDocument.getState().DocNum;
-        toast.success(`Sales Return #${docNum || DocEntry} updated successfully`);
+        toast.success(`Delivery Note #${docNum || DocEntry} updated successfully`);
       } catch (error) {
-        toast.error("Failed to update Sales Return");
-        throw error;
+        toast.error("Failed to update Delivery Note");
       }
       return;
     }
 
-    const payload = buildSalesDocumentPayload({
-      data,
-      lines,
-      docEntry: DocEntry,
-      lastLoadedDocType,
-      targetDocType: DocumentType.SalesReturn,
-      discountPercent,
-      freight,
-      additionalExpenses,
-    });
-
     try {
-      const response = await postSalesReturn(payload);
+      const response = await postDelivery(payload);
+   
       if (response?.DocEntry) {
         if (attachments.length > 0) {
           const attachmentResult = await uploadAndPatchAttachments(
             attachments,
-            "SalesReturn",
+            "Delivery",
             Number(response.DocEntry),
-            patchSalesReturn
+            patchDeliveryNote
           );
 
           if (attachmentResult.uploadedCount > 0) {
             toast.success(`${attachmentResult.uploadedCount} attachments uploaded successfully`);
           }
         }
-        toast.success(`Sales Return #${response.DocNum} created successfully!`);
+        toast.success(`Delivery Note #${response.DocNum} created successfully!`);
       } else {
-        throw new Error("Failed to create Sales Return");
+        throw new Error("Failed to create Delivery Note");
       }
     } catch (error: any) {
       const message = getSapErrorMessage(error);
-      toast.error(message || "Failed to create Sales Return. Please try again.");
+      toast.error(message || "Failed to create Delivery Note. Please try again.");
       throw error;
     }
   };
@@ -109,10 +107,11 @@ export default function ReturnPage() {
       schema={quotationSchema}
       defaultValues={defaultValues}
       onSubmit={handleSubmit}
-      docType={DocumentType.SalesReturn}
-    >
+      docType={DocumentType.Return}
+    >    
       <DocumentHeader />
       <DocumentItems />
+      <UDFLayout docType={DocumentType.Return} />
       <DocumentFooter />
     </SalesDocumentLayout>
   );

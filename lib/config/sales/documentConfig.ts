@@ -147,6 +147,76 @@ export const DownPaymentInvoiceConfig: DocumentConfig = {
 };
 
 
+
+export const ReturnRequestConfig: DocumentConfig = {
+  type: DocumentType.ReturnRequest,
+  title: "Return Request",
+  headerFields: {
+    showValidUntil: false
+  },
+  itemColumns: {
+    showWarehouse: true,
+    showDiscount: true,
+    showBackorder: true,
+  },
+  isRowDisabled: (line, headerStatus) => {
+    if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
+    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    return false;
+  },
+  isDisabledTable: (headerStatus) => {
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+  },
+  hideSubmitButton: (headerStatus) => {
+        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+  }
+};
+
+
+
+
+
+
+
+export const ReturnConfig: DocumentConfig = {
+  type: DocumentType.ReturnRequest,
+  title: "Return Request",
+  headerFields: {
+    showValidUntil: false
+  },
+  itemColumns: {
+    showWarehouse: true,
+    showDiscount: true,
+    showBackorder: true,
+  },
+  isRowDisabled: (line, headerStatus) => {
+    if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
+    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    return false;
+  },
+  isDisabledTable: (headerStatus) => {
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+  },
+  hideSubmitButton: (headerStatus) => {
+        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+  }
+};
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 export const returnConfig: DocumentConfig = {
   type: DocumentType.SalesReturn,
   title: "Return",
@@ -208,6 +278,9 @@ export const getDocumentConfig = (type: DocumentType): DocumentConfig => {
       case DocumentType.DownPaymentInvoice: return DownPaymentInvoiceConfig;
 
         case DocumentType.DownPaymentRequest: return DownPaymentRequestConfig;
-    default: return quotationConfig; 
+        case DocumentType.ReturnRequest: return ReturnRequestConfig;
+        case DocumentType.Return: return ReturnConfig;
+  
+        default: return quotationConfig; 
   }
 };
