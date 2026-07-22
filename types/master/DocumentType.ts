@@ -11,8 +11,8 @@ export enum DocumentType {
   IssueForProduction = 60,
   ReceiptFromProduction = 59,
   ProductionOrder = 202,
-  SalesReturn = 16,
-  Return =16,
-  ReturnRequest = 21,
+  // SalesReturn = 16,
+  Return =160,
+  ReturnRequest = 234000031,
   
 }

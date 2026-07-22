@@ -241,7 +241,7 @@
 
 
 "use client";
-import { createContext, useContext, useEffect, useRef, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, ReactNode, use } from "react";
 import { useRouter, usePathname } from "next/navigation";
 // import { login as apiLogin, saveTokens, clearTokens, getAccessToken, LoginPayload } from "../api+/sap/auth/authService";
 // import { getUserAccess, UserAccessEntry } from "../api+/sap/authorization/authorizationService";
@@ -249,6 +249,8 @@ import { useAuthStore } from "@/stores/useAuthStore";
 import { clearPermissionsCache } from "@/lib/api/permissionsCache";
 // import { clearApiResponseCache } from "@/lib/apiClient";
 
+import axios from "axios";
+// import { useEffect } from "react";
 interface User {
   empId: string;
   userName: string;
@@ -369,6 +371,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [isPermissionsLoading, setIsPermissionsLoading] = useState(false);
   const bootstrappedRef = useRef(false);
   const loginInProgressRef = useRef(false);
+
+
+
+
+
+
 
   // useEffect(() => {
   //   if (bootstrappedRef.current) return;

@@ -10,7 +10,7 @@ import { useSalesDocument } from "@/stores/sales/useSalesDocument";
 import { useSalesDocConfig } from "./SalesDocumentLayout";
 import { getFieldSettings } from "@/lib/config/Client/clientSettings";
 import { toast } from "sonner";
-import { getDocumentsList, getQuotationDocument, getSalesDeliveryDocument, getSalesOrderDocument, getARInvoiceDocument, getSalesReturnDocument } from "@/api+/sap/sales/salesService";
+import { getDocumentsList, getQuotationDocument, getSalesDeliveryDocument, getSalesOrderDocument, getARInvoiceDocument, getSalesReturnDocument, getSalesReturnRequestDocument } from "@/api+/sap/sales/salesService";
 import { BusinessPartnerSelectorDialog } from "@/modals/BusinessPartnerSelectorDialog";
 import { GenericModal } from "@/modals/GenericModal";
 import { List } from "lucide-react";
@@ -76,7 +76,11 @@ export function DocumentHeader() {
       case DocumentType.Order: return "Orders";
       case DocumentType.Delivery: return "DeliveryNotes";
       case DocumentType.ARInvoice: return "Invoices";
-      case DocumentType.SalesReturn: return "Returns";
+      // case DocumentType.SalesReturn: return "Returns";
+      case DocumentType.DownPaymentInvoice: return "DownPaymentInvoices";
+      case DocumentType.DownPaymentRequest: return "DownPaymentRequests";
+      case DocumentType.ReturnRequest: return "ReturnRequest";
+      case DocumentType.Return: return "Return";
       default: return "";
     }
   };
@@ -108,7 +112,10 @@ export function DocumentHeader() {
       setHasMore(newDocs.length === PAGE_SIZE);
 
     } catch (error) {
+  
       toast.error("Failed to fetch documents list.");
+
+      
     } finally {
       setIsLoadingList(false);
     }
@@ -176,9 +183,17 @@ export function DocumentHeader() {
       else if (config.type === DocumentType.ARInvoice) {
         documentData = await getARInvoiceDocument(docNumInt);
       }
-      else if (config.type === DocumentType.SalesReturn) {
-        documentData = await getSalesReturnDocument(docNumInt);
+      // else if (config.type === DocumentType.SalesReturn) {
+      //   documentData = await getSalesReturnDocument(docNumInt);
+      // }
+      else if (config.type === DocumentType.ReturnRequest) {
+        documentData = await getSalesReturnRequestDocument(docNumInt);
       }
+      else if (config.type === DocumentType.Return) {
+        documentData = await getSalesReturnRequestDocument(docNumInt);
+      }
+
+
 
       if (!documentData?.DocEntry) {
         toast.info(`Document number ${docNumInt} not found.`);
@@ -225,8 +240,8 @@ export function DocumentHeader() {
         return 'Due Date';
       case DocumentType.Delivery:
         return 'Delivery Date';
-      case DocumentType.SalesReturn:
-        return 'Due Date';
+      // case DocumentType.SalesReturn:
+      //   return 'Due Date';
       // request for Down Payment Request and Down Payment Invoice start
       case DocumentType.DownPaymentRequest:
         return 'Due Date';
@@ -242,7 +257,7 @@ export function DocumentHeader() {
     }
   };
 
-
+  console.log('kokokoko', config.type);
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-4">
@@ -407,6 +422,9 @@ export function DocumentHeader() {
           }}
           cardType="C"
         />
+
+
+        {/* ////yaha kam hai  */}
         <GenericModal
           title={`Select ${getResourceName(config.type).replace(/([A-Z])/g, ' $1').trim()}`}
           open={docListModalOpen}

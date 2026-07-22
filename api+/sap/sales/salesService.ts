@@ -1,5 +1,7 @@
 import { BaseSalesDocument } from "@/types/sales/salesDocuments.type";
 import apiClient from "@/lib/apiClient";
+import axios from "axios";
+import { mapAttachmentForSap, uploadAttachments } from "../attachments/attachmentService";
 
 export const getQuotationDocument = async (docNum: number): Promise<BaseSalesDocument | null> => {
   const res = await apiClient.get(`api/Sales/Quotations?docNum=${docNum}`);
@@ -61,20 +63,7 @@ export const getARInvoiceDocument = async (docNum: number): Promise<BaseSalesDoc
   return doc;
 };
 
-export const getSalesReturnDocument = async (docNum: number): Promise<BaseSalesDocument | null> => {
-  const res = await apiClient.get(`api/Sales/Returns?docNum=${docNum}`);
-  if (!res.data) return null;
 
-  const doc: BaseSalesDocument = {
-    ...res.data,
-    comments: res.data.Comments ?? "",
-    DocumentLines: (res.data.DocumentLines || []).map((line: any) => ({
-      ...line,
-    })),
-  };
-
-  return doc;
-};
 
 export const postQuotation = async (payload: any): Promise<any | null> => {
   const res = await apiClient.post(`api/Sales/Quotations`, payload);
@@ -197,5 +186,185 @@ export const getAttachment = async (filePath: string) => {
   });
   return res.data;
 };
+
+
+// api integration for fetching Sales Return Request document
+
+const TemperoryfetchUser = async () => {
+  try {
+    const res = await axios.post("http://portalapi.sapbusinessone.tech:8081/api/auth/login", {
+      "Username": "8",
+      "Password": "123456",
+      "CompanyDB": "SBODEMOAU"
+    });
+    return res.data.AccessToken;
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+export const getSalesReturnRequestDocument = async (docNum: number): Promise<BaseSalesDocument | null> => {
+ 
+  try {
+
+    const token = await TemperoryfetchUser();
+    const res = await apiClient.get(`api/Sales/ReturnRequest/${docNum}`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+    if (!res.data) return null;
+
+    const doc: BaseSalesDocument = {
+      ...res.data,
+      comments: res.data.Comments ?? "",
+      DocumentLines: (res.data.DocumentLines || []).map((line: any) => ({
+        ...line,
+      })),
+    };
+
+    return doc;
+  }
+  catch (error) {
+    console.error("Error fetching Sales Return Request document:", error);
+    return null;
+  };
+}
+
+
+export const postReturnRequest = async (payload: any): Promise<any | null> => {
+  const token = await TemperoryfetchUser();
+  console.log('payload', payload)
+  const res = await apiClient.post(`api/Sales/ReturnRequest`, { BPL_IDAssignedToInvoice: 5, ...payload }, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  if (!res.data) return null;
+
+  const doc: BaseSalesDocument = {
+    ...res.data,
+    comments: res.data.Comments ?? "",
+    DocumentLines: (res.data.DocumentLines || []).map((line: any) => ({
+      ...line,
+    })),
+  };
+
+  return doc;
+};
+
+
+
+
+
+export const patchReturnRequestNote = async (docEntry: number, payload: any): Promise<any | null> => {
+  const token = await TemperoryfetchUser();
+  const res = await apiClient.patch(`api/Sales/ReturnRequest/${docEntry}`, payload, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  return res.data;
+  // if (attachments.length > 0) {
+  //   const newAttachments = attachments.filter((att: any) => att.File);
+  //   const existingAttachments = attachments.filter((att: any) => !att.File);
+
+  //   let uploadedAttachments: any[] = [];
+
+  //   if (newAttachments.length > 0) {
+  //     const filesToUpload = newAttachments.map((att: any) => att.File as File);
+  //     const uploadResults = await uploadAttachments(filesToUpload, "ReturnRequest");
+
+  //     uploadedAttachments = newAttachments.map((att: any, index: any) => ({
+  //       ...att,
+  //       FileName: uploadResults[index].fileName || uploadResults[index].originalName || att.FileName,
+  //       SourcePath: uploadResults[index].path,
+  //     }));
+  //   }
+
+  //   const processedAttachments = [...existingAttachments, ...uploadedAttachments];
+
+  //   if (processedAttachments.length > 0) {
+  //     // await patchDocument(docEntry, {
+  //       // Attachments2_Lines: processedAttachments.map((att) => mapAttachmentForSap(att)),
+  //     // });
+  //   }
+
+  //   const payload = {
+  //     "Comments": "asad",
+  //     "Attachments2_Lines": processedAttachments.map((att)=>mapAttachmentForSap((att)))
+  //   }
+
+  //   const res = await apiClient.patch(
+  //     `api/Sales/ReturnRequest/${docEntry}`,
+  //     payload,
+  //     {
+  //       headers: {
+  //         Authorization: `Bearer ${token}`,
+  //       },
+  //     }
+  //   );
+
+  // }
+
+};
+
+
+
+
+export const postReturn = async (payload: any): Promise<any | null> => {
+  const token = await TemperoryfetchUser();
+  const res = await apiClient.post(`api/Sales/Returns`, { BPL_IDAssignedToInvoice: 5, ...payload }, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  if (!res.data) return null;
+
+  const doc: BaseSalesDocument = {
+    ...res.data,
+    comments: res.data.Comments ?? "",
+    DocumentLines: (res.data.DocumentLines || []).map((line: any) => ({
+      ...line,
+    })),
+  };
+
+  return doc;
+};
+
+
+export const getSalesReturnDocument = async (docNum: number): Promise<BaseSalesDocument | null> => {
+  const token = await TemperoryfetchUser();
+  const res = await apiClient.get(`api/Sales/Returns?docNum=${docNum}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  if (!res.data) return null;
+
+  const doc: BaseSalesDocument = {
+    ...res.data,
+    comments: res.data.Comments ?? "",
+    DocumentLines: (res.data.DocumentLines || []).map((line: any) => ({
+      ...line,
+    })),
+  };
+
+  return doc;
+};
+export const patchReturnNote = async (docEntry: number, payload: any): Promise<any | null> => {
+  const token = await TemperoryfetchUser();
+  const res = await apiClient.patch(`api/Sales/DeliveryNote/${docEntry}`, payload,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+
+    });
+  return res.data;
+};
+
 
 export { getDocumentsList } from "@/api+/sap/common/documentService";

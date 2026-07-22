@@ -10,7 +10,7 @@ import {
   quotationSchema,
 } from "@/lib/schemas/quotationSchema";
 import { useSalesDocument } from "@/stores/sales/useSalesDocument";
-import { postDelivery, patchDeliveryNote } from "@/api+/sap/sales/salesService";
+import { postDelivery, patchDeliveryNote, postReturnRequest, patchReturnRequestNote } from "@/api+/sap/sales/salesService";
 import { toast } from "sonner";
 import { getSapErrorMessage } from "@/lib/errorHelper";
 import { uploadAndPatchAttachments } from "@/api+/sap/attachments/attachmentService";
@@ -52,15 +52,16 @@ export default function DeliveryPage() {
     });
 
 
-    if (DocEntry && Number(DocEntry) > 0 && lastLoadedDocType === DocumentType.Delivery) {
+    // if (DocEntry && Number(DocEntry) > 0 && lastLoadedDocType === DocumentType.Delivery) { 
+      if (DocEntry && Number(DocEntry) > 0 && lastLoadedDocType === DocumentType.ReturnRequest) {
       try {
-        await patchDeliveryNote(Number(DocEntry), payload);
+        await patchReturnRequestNote(Number(DocEntry),payload);
         if (attachments.length > 0) {
           const attachmentResult = await uploadAndPatchAttachments(
             attachments,
-            "Delivery",
+            "ReturnRequest",
             Number(DocEntry),
-            patchDeliveryNote
+            patchReturnRequestNote
           );
 
           if (attachmentResult.uploadedCount > 0) {
@@ -68,36 +69,38 @@ export default function DeliveryPage() {
           }
         }
         const docNum = useSalesDocument.getState().DocNum;
-        toast.success(`Delivery Note #${docNum || DocEntry} updated successfully`);
+        toast.success(`Return Request Note #${docNum || DocEntry} updated successfully`);
       } catch (error) {
-        toast.error("Failed to update Delivery Note");
+        toast.error("Failed to update Return Request Note");
       }
       return;
     }
 
     try {
-      const response = await postDelivery(payload);
+      const response = await postReturnRequest(payload);
    
       if (response?.DocEntry) {
         if (attachments.length > 0) {
           const attachmentResult = await uploadAndPatchAttachments(
             attachments,
-            "Delivery",
+            "ReturnRequest",
             Number(response.DocEntry),
-            patchDeliveryNote
+            patchReturnRequestNote
           );
 
           if (attachmentResult.uploadedCount > 0) {
             toast.success(`${attachmentResult.uploadedCount} attachments uploaded successfully`);
           }
         }
-        toast.success(`Delivery Note #${response.DocNum} created successfully!`);
+      
+            toast.success(`Return Request Note ${response.DocNum} created successfully!`);
       } else {
-        throw new Error("Failed to create Delivery Note");
+        throw new Error("Failed to create Return Request");
       }
     } catch (error: any) {
+    
       const message = getSapErrorMessage(error);
-      toast.error(message || "Failed to create Delivery Note. Please try again.");
+      toast.error(message || "Failed to create Return Request. Please try again.");
       throw error;
     }
   };

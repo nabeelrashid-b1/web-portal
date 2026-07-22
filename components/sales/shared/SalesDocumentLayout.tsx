@@ -81,7 +81,7 @@ export function SalesDocumentLayout<T extends FieldValues>({
   const normalizedStatus = docStatus?.toString().replace("bost_", "");
   const shouldHideSubmit = isEditMode && normalizedStatus === "Close";
   const router = useRouter();
-  
+
   const [selectedCopyTo, setSelectedCopyTo] = useState<string>("");
   const [copyFromOpen, setCopyFromOpen] = useState(false);
   const [copyFromType, setCopyFromType] = useState<DocumentType | null>(null);
@@ -188,12 +188,12 @@ export function SalesDocumentLayout<T extends FieldValues>({
   const getSubmitButtonText = () => {
     if (isSubmitting) return "Saving...";
     if (isLoadingDocument) return "Loading...";
-    
+
     const normalizedStatus = docStatus?.toString().replace("bost_", "");
-    
+
     if (!isEditMode || docEntry === "0") return "Submit";
     if (normalizedStatus === "Open") return "Update";
-    
+
     return "Submit"; // Fallback
   };
 
@@ -240,24 +240,24 @@ export function SalesDocumentLayout<T extends FieldValues>({
         <form
           onSubmit={handleSubmit(async (data) => {
             const state = useSalesDocument.getState();
-            const needsSerialManagement = (docType === DocumentType.Delivery || docType === DocumentType.ARInvoice) && 
-                                state.lines.some(l => {
-                                  const isSerial = l.ManSerNum === 'Y' || l.ManSerNum === 'tYES';
-                                  if (isSerial) {
-                                    return !l.SerialNumbers || l.SerialNumbers.length < l.Quantity;
-                                  }
-                                  return false;
-                                });
+            const needsSerialManagement = (docType === DocumentType.Delivery || docType === DocumentType.ARInvoice) &&
+              state.lines.some(l => {
+                const isSerial = l.ManSerNum === 'Y' || l.ManSerNum === 'tYES';
+                if (isSerial) {
+                  return !l.SerialNumbers || l.SerialNumbers.length < l.Quantity;
+                }
+                return false;
+              });
 
-            const needsBatchManagement = (docType === DocumentType.Delivery || docType === DocumentType.ARInvoice) && 
-                                state.lines.some(l => {
-                                  const isBatch = String(l.ManBtchNum).toLowerCase() === 'y' || String(l.ManBtchNum).toLowerCase() === 'tyes';
-                                  if (isBatch) {
-                                    const totalBatch = (l.BatchNumbers || []).reduce((sum, b) => sum + b.Quantity, 0);
-                                    return totalBatch < l.Quantity;
-                                  }
-                                  return false;
-                                });
+            const needsBatchManagement = (docType === DocumentType.Delivery || docType === DocumentType.ARInvoice) &&
+              state.lines.some(l => {
+                const isBatch = String(l.ManBtchNum).toLowerCase() === 'y' || String(l.ManBtchNum).toLowerCase() === 'tyes';
+                if (isBatch) {
+                  const totalBatch = (l.BatchNumbers || []).reduce((sum, b) => sum + b.Quantity, 0);
+                  return totalBatch < l.Quantity;
+                }
+                return false;
+              });
             if (needsSerialManagement) {
               setPendingData(data as unknown as T);
               setSerialModalOpen(true);
@@ -301,7 +301,7 @@ export function SalesDocumentLayout<T extends FieldValues>({
           </div>
 
           <div className="flex flex-col min-h-0 overflow-hidden px-6 py-4 flex-1">
-             {children}
+            {children}
           </div>
 
           {!shouldHideSubmit && (
@@ -377,8 +377,8 @@ export function SalesDocumentLayout<T extends FieldValues>({
                   </SelectContent>
                 </Select>
 
-                <Button 
-                  type="submit" 
+                <Button
+                  type="submit"
                   disabled={isSubmitting || isLoadingDocument || (isEditMode && normalizedStatus === "Close")}
                   className="min-w-[100px]"
                 >
@@ -387,7 +387,7 @@ export function SalesDocumentLayout<T extends FieldValues>({
               </div>
             </div>
           )}
-          
+
           <GenericModal
             title={`Select ${copyFromType === DocumentType.Quotation ? 'Quotation' : copyFromType === DocumentType.Order ? 'Order' : 'Delivery'}`}
             open={copyFromOpen}
