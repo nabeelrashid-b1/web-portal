@@ -1,11 +1,11 @@
 
 import { DocumentType } from "@/types/master/DocumentType";
-import {  SalesDocumentLine } from "@/types/sales/salesDocuments.type";
+import { SalesDocumentLine } from "@/types/sales/salesDocuments.type";
 
 export interface DocumentConfig {
   type: DocumentType;
   title: string;
-  
+
   headerFields: {
     showValidUntil: boolean;
   };
@@ -33,7 +33,7 @@ export const quotationConfig: DocumentConfig = {
     showBackorder: false,
   },
   isRowDisabled: (line, headerStatus) => {
-    if (headerStatus === "bost_Close") return true; 
+    if (headerStatus === "bost_Close") return true;
     if (line.IsClosed === "tYES") return true;
     return false;
   },
@@ -41,7 +41,7 @@ export const quotationConfig: DocumentConfig = {
     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   },
   hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   }
 };
 
@@ -58,7 +58,7 @@ export const orderConfig: DocumentConfig = {
   },
   isRowDisabled: (line, headerStatus) => {
     if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
-    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    if (line.OrderedQty && line.OrderedQty > 0) return true;
     return false;
   },
 
@@ -66,7 +66,7 @@ export const orderConfig: DocumentConfig = {
     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   },
   hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   }
 };
 
@@ -83,14 +83,14 @@ export const deliveryConfig: DocumentConfig = {
   },
   isRowDisabled: (line, headerStatus) => {
     if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
-    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    if (line.OrderedQty && line.OrderedQty > 0) return true;
     return false;
   },
   isDisabledTable: (headerStatus) => {
     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   },
   hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   }
 };
 
@@ -110,14 +110,14 @@ export const DownPaymentRequestConfig: DocumentConfig = {
   },
   isRowDisabled: (line, headerStatus) => {
     if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
-    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    if (line.OrderedQty && line.OrderedQty > 0) return true;
     return false;
   },
   isDisabledTable: (headerStatus) => {
     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   },
   hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   }
 };
 
@@ -135,14 +135,14 @@ export const DownPaymentInvoiceConfig: DocumentConfig = {
   },
   isRowDisabled: (line, headerStatus) => {
     if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
-    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    if (line.OrderedQty && line.OrderedQty > 0) return true;
     return false;
   },
   isDisabledTable: (headerStatus) => {
     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   },
   hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   }
 };
 
@@ -161,14 +161,14 @@ export const ReturnRequestConfig: DocumentConfig = {
   },
   isRowDisabled: (line, headerStatus) => {
     if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
-    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    if (line.OrderedQty && line.OrderedQty > 0) return true;
     return false;
   },
   isDisabledTable: (headerStatus) => {
     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   },
   hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   }
 };
 
@@ -179,8 +179,8 @@ export const ReturnRequestConfig: DocumentConfig = {
 
 
 export const ReturnConfig: DocumentConfig = {
-  type: DocumentType.ReturnRequest,
-  title: "Return Request",
+  type: DocumentType.Return,
+  title: "Return ",
   headerFields: {
     showValidUntil: false
   },
@@ -191,14 +191,14 @@ export const ReturnConfig: DocumentConfig = {
   },
   isRowDisabled: (line, headerStatus) => {
     if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
-    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    if (line.OrderedQty && line.OrderedQty > 0) return true;
     return false;
   },
   isDisabledTable: (headerStatus) => {
     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   },
   hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   }
 };
 
@@ -217,30 +217,30 @@ export const ReturnConfig: DocumentConfig = {
 
 
 
-export const returnConfig: DocumentConfig = {
-  type: DocumentType.SalesReturn,
-  title: "Return",
-  headerFields: {
-    showValidUntil: false
-  },
-  itemColumns: {
-    showWarehouse: true,
-    showDiscount: true,
-    showBackorder: true,
-  },
-  isRowDisabled: (line, headerStatus) => {
-    if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
-    if (line.OrderedQty && line.OrderedQty > 0) return true; 
-    return false;
-  },
+// export const returnConfig: DocumentConfig = {
+//   type: DocumentType.SalesReturn,
+//   title: "Return",
+//   headerFields: {
+//     showValidUntil: false
+//   },
+//   itemColumns: {
+//     showWarehouse: true,
+//     showDiscount: true,
+//     showBackorder: true,
+//   },
+//   isRowDisabled: (line, headerStatus) => {
+//     if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
+//     if (line.OrderedQty && line.OrderedQty > 0) return true; 
+//     return false;
+//   },
 
-  isDisabledTable: (headerStatus) => {
-    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
-  },
-  hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
-  }
-};
+//   isDisabledTable: (headerStatus) => {
+//     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+//   },
+//   hideSubmitButton: (headerStatus) => {
+//         return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+//   }
+// };
 
 
 export const invoiceConfig: DocumentConfig = {
@@ -256,14 +256,14 @@ export const invoiceConfig: DocumentConfig = {
   },
   isRowDisabled: (line, headerStatus) => {
     if (headerStatus === "bost_Close" || headerStatus === "bost_Cancel") return true;
-    if (line.OrderedQty && line.OrderedQty > 0) return true; 
+    if (line.OrderedQty && line.OrderedQty > 0) return true;
     return false;
   },
   isDisabledTable: (headerStatus) => {
     return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   },
   hideSubmitButton: (headerStatus) => {
-        return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
+    return headerStatus === "bost_Close" || headerStatus === "bost_Cancel";
   }
 };
 
@@ -272,15 +272,18 @@ export const getDocumentConfig = (type: DocumentType): DocumentConfig => {
     case DocumentType.Quotation: return quotationConfig;
     case DocumentType.Order: return orderConfig;
     case DocumentType.Delivery: return deliveryConfig;
-    case DocumentType.SalesReturn: return returnConfig;
+   
     case DocumentType.ARInvoice: return invoiceConfig;
 
-      case DocumentType.DownPaymentInvoice: return DownPaymentInvoiceConfig;
 
-        case DocumentType.DownPaymentRequest: return DownPaymentRequestConfig;
-        case DocumentType.ReturnRequest: return ReturnRequestConfig;
-        case DocumentType.Return: return ReturnConfig;
-  
-        default: return quotationConfig; 
+    // DownPaymentInvoiceConfig ReturnRequestConfig work start
+
+    case DocumentType.DownPaymentInvoice: return DownPaymentInvoiceConfig;
+    case DocumentType.DownPaymentRequest: return DownPaymentRequestConfig;
+    case DocumentType.ReturnRequest: return ReturnRequestConfig;
+    case DocumentType.Return: return ReturnConfig;
+
+    // DownPaymentInvoiceConfig ReturnRequestConfig work end
+    default: return quotationConfig;
   }
 };
