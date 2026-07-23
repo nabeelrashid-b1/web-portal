@@ -76,11 +76,13 @@ export function DocumentHeader() {
       case DocumentType.Order: return "Orders";
       case DocumentType.Delivery: return "DeliveryNotes";
       case DocumentType.ARInvoice: return "Invoices";
+      //// return & return work start here
       // case DocumentType.SalesReturn: return "Returns";
       case DocumentType.DownPaymentInvoice: return "DownPaymentInvoices";
       case DocumentType.DownPaymentRequest: return "DownPaymentRequests";
       case DocumentType.ReturnRequest: return "ReturnRequest";
-      case DocumentType.Return: return "Return";
+      case DocumentType.Return: return "Returns";
+         //// return & return work end here
       default: return "";
     }
   };
@@ -190,7 +192,7 @@ export function DocumentHeader() {
         documentData = await getSalesReturnRequestDocument(docNumInt);
       }
       else if (config.type === DocumentType.Return) {
-        documentData = await getSalesReturnRequestDocument(docNumInt);
+        documentData = await getSalesReturnDocument(docNumInt);
       }
 
 

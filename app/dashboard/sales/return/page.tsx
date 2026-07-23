@@ -10,7 +10,7 @@ import {
   quotationSchema,
 } from "@/lib/schemas/quotationSchema";
 import { useSalesDocument } from "@/stores/sales/useSalesDocument";
-import { postDelivery, patchDeliveryNote, postReturn, patchReturnNote } from "@/api+/sap/sales/salesService";
+import { postReturn, patchReturnNote } from "@/api+/sap/sales/salesService";
 import { toast } from "sonner";
 import { getSapErrorMessage } from "@/lib/errorHelper";
 import { uploadAndPatchAttachments } from "@/api+/sap/attachments/attachmentService";
