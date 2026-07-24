@@ -190,18 +190,18 @@ export const getAttachment = async (filePath: string) => {
 
 // api integration for fetching Sales Return Request document
 
-// const TemperoryfetchUser = async () => {
-//   try {
-//     const res = await axios.post("http://portalapi.sapbusinessone.tech:8081/api/auth/login", {
-//       "Username": "8",
-//       "Password": "123456",
-//       "CompanyDB": "SBODEMOAU"
-//     });
-//     return res.data.AccessToken;
-//   } catch (error) {
-//     console.error(error);
-//   }
-// }
+export const TemperoryfetchUser = async () => {
+  try {
+    const res = await axios.post("http://portalapi.sapbusinessone.tech:8081/api/auth/login", {
+      "Username": "8",
+      "Password": "123456",
+      "CompanyDB": "SBODEMOAU"
+    });
+    return res.data.AccessToken;
+  } catch (error) {
+    console.error(error);
+  }
+}
 
 export const getSalesReturnRequestDocument = async (docNum: number): Promise<BaseSalesDocument | null> => {
 
@@ -325,5 +325,59 @@ export const patchReturnNote = async (docEntry: number, payload: any): Promise<a
   return res.data;
 };
 
+
+export const getSalesCreditMemoDocument = async (docNum: number): Promise<BaseSalesDocument | null> => {
+  
+  const token = await TemperoryfetchUser();
+  const res = await apiClient.get(`api/Sales/CreditNotes/${docNum}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  if (!res.data) return null;
+
+  const doc: BaseSalesDocument = {
+    ...res.data,
+    comments: res.data.Comments ?? "",
+    DocumentLines: (res.data.DocumentLines || []).map((line: any) => ({
+      ...line,
+    })),
+  };
+
+  return doc;
+};
+
+
+export const postCreditMemo = async (payload: any): Promise<any | null> => {
+  const token = await TemperoryfetchUser();
+  const res = await apiClient.post(`api/Sales/CreditNote`, { ...payload }, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+  if (!res.data) return null;
+
+  const doc: BaseSalesDocument = {
+    ...res.data,
+    comments: res.data.Comments ?? "",
+    DocumentLines: (res.data.DocumentLines || []).map((line: any) => ({
+      ...line,
+    })),
+  };
+
+  return doc;
+};
+
+export const patchCreditMemo = async (docEntry: number, payload: any): Promise<any | null> => {
+  const token = await TemperoryfetchUser();
+  const res = await apiClient.patch(`api/Sales/CreditNotes/${docEntry}`, payload,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+  return res.data;
+};
 
 export { getDocumentsList } from "@/api+/sap/common/documentService";

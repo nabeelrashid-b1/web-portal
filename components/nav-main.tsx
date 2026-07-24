@@ -213,6 +213,13 @@ export function NavMain({ items }: { items: NavItem[] }) {
           objectCode: 15,
           isReporting: true,
         },
+             {
+          id: "d8c7b2a1-1111-4444-9999-123456789003",
+          title: "A/R Credit Memo ",
+          url: "/dashboard/sales/ar_creditmemo",
+          objectCode: 14,
+          isReporting: true,
+        },
 
       ],
     },

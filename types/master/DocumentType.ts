@@ -4,7 +4,7 @@ export enum DocumentType {
   Order = 17,
   Delivery = 15,
   ARInvoice = 13,
-  DownPaymentRequest = 204 ,
+  DownPaymentRequest = 204,
   DownPaymentInvoice = 203,
   InvTransfer = 67,
   InvTransferReq = 1250000001,
@@ -12,7 +12,8 @@ export enum DocumentType {
   ReceiptFromProduction = 59,
   ProductionOrder = 202,
   // SalesReturn = 16,
-  Return =16,
+  Return = 16,
+  CreditMemo=14,
   ReturnRequest = 234000031,
-  
+
 }

@@ -10,7 +10,7 @@ import { useSalesDocument } from "@/stores/sales/useSalesDocument";
 import { useSalesDocConfig } from "./SalesDocumentLayout";
 import { getFieldSettings } from "@/lib/config/Client/clientSettings";
 import { toast } from "sonner";
-import { getDocumentsList, getQuotationDocument, getSalesDeliveryDocument, getSalesOrderDocument, getARInvoiceDocument, getSalesReturnDocument, getSalesReturnRequestDocument } from "@/api+/sap/sales/salesService";
+import { getDocumentsList, getQuotationDocument, getSalesDeliveryDocument, getSalesOrderDocument, getARInvoiceDocument, getSalesReturnDocument, getSalesReturnRequestDocument, getSalesCreditMemoDocument } from "@/api+/sap/sales/salesService";
 import { BusinessPartnerSelectorDialog } from "@/modals/BusinessPartnerSelectorDialog";
 import { GenericModal } from "@/modals/GenericModal";
 import { List } from "lucide-react";
@@ -82,7 +82,8 @@ export function DocumentHeader() {
       case DocumentType.DownPaymentRequest: return "DownPaymentRequests";
       case DocumentType.ReturnRequest: return "ReturnRequest";
       case DocumentType.Return: return "Returns";
-         //// return & return work end here
+      case DocumentType.CreditMemo: return "CreditMemo";
+      //// return & return work end here
       default: return "";
     }
   };
@@ -99,6 +100,7 @@ export function DocumentHeader() {
     setIsLoadingList(true);
     try {
       const data = await getDocumentsList(resourceName, currentSkip, PAGE_SIZE);
+        //  const data = await getDocumentsList('CreditNotes', currentSkip, PAGE_SIZE);
       const newDocs = (data || []).map((d: any) => ({
         ...d,
         DocumentStatus: d.DocumentStatus?.replace("bost_", "") || d.DocumentStatus,
@@ -114,10 +116,10 @@ export function DocumentHeader() {
       setHasMore(newDocs.length === PAGE_SIZE);
 
     } catch (error) {
-  
+
       toast.error("Failed to fetch documents list.");
 
-      
+
     } finally {
       setIsLoadingList(false);
     }
@@ -194,6 +196,9 @@ export function DocumentHeader() {
       else if (config.type === DocumentType.Return) {
         documentData = await getSalesReturnDocument(docNumInt);
       }
+      else if (config.type === DocumentType.CreditMemo) {
+        documentData = await getSalesCreditMemoDocument(docNumInt);
+      }
 
 
 
@@ -253,6 +258,8 @@ export function DocumentHeader() {
         return 'Return Date';
       case DocumentType.Return:
         return 'Return';
+      case DocumentType.CreditMemo:
+        return 'Due Date';
       // request for Down Payment Request and Down Payment Invoice start
       default:
         return 'Date';
