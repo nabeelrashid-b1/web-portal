@@ -350,7 +350,7 @@ export const getSalesCreditMemoDocument = async (docNum: number): Promise<BaseSa
 
 export const postCreditMemo = async (payload: any): Promise<any | null> => {
   const token = await TemperoryfetchUser();
-  const res = await apiClient.post(`api/Sales/CreditNote`, { ...payload }, {
+  const res = await apiClient.post(`api/Sales/CreditNotes`, { BPL_IDAssignedToInvoice: 5, ...payload }, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -374,7 +374,7 @@ export const patchCreditMemo = async (docEntry: number, payload: any): Promise<a
     {
       headers: {
         Authorization: `Bearer ${token}`,
-      },
+      }, 
     }
   );
   return res.data;
